@@ -1,0 +1,11 @@
+## アプリ紹介
+- このアプリはDjango勉強用のアプリです
+## 機能
+- 管理画面での投稿の確認(/blog/)
+- 投稿の登録/変更/削除
+- 投稿用の管理画面(/blog/mypage/)
+- ユーザー登録
+- ユーザー認証
+## 関連
+- [django-learning-authentication](https://github.com/dahutos2/django-learning-authentication)
+- [django-learning-post](https://github.com/dahutos2/django-learning-post)
