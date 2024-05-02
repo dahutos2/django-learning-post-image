@@ -6,6 +6,7 @@
         "gunicorn",
         "MAILGUN",
         "mypage",
+        "showall",
         "uidb",
         "whitenoise",
         "wsgi"

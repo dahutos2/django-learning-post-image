@@ -2,15 +2,13 @@
 from django.views.generic import ListView, DetailView
 
 from .models import Post
-from .models import User
 from django.views.generic.edit import CreateView
 from django.urls import reverse_lazy
 
 from .forms import SignUpForm
 
 from django.views.generic import TemplateView
-
-# from .forms import activate_user
+from .forms import activate_user
 
 
 # ListViewは一覧を簡単に作るためのView
@@ -80,3 +78,13 @@ class ActivateView(TemplateView):
         result = activate_user(uidb64, token)
         # コンテクストのresultにTrue/Falseの結果を渡します。
         return super().get(request, result=result, **kwargs)
+
+
+from django.shortcuts import render
+from .models import Post
+
+
+def showall(request):
+    images = Post.objects.all()
+    context = {"images": images}
+    return render(request, "admin/showall.html", context)
