@@ -1,57 +1,42 @@
 from django.db import models
+from django.apps.config import AppConfig
 from django.utils.translation import gettext_lazy as _
-from django.contrib.auth.models import AbstractUser,UserManager
+from django.contrib.auth.models import AbstractUser, UserManager
 
 
 class UserManager(UserManager):
     pass
 
+
 class User(AbstractUser):
-    email = models.EmailField('メールアドレス', unique=True)
+    email = models.EmailField("メールアドレス", unique=True)
+
     class Meta:
-        verbose_name = verbose_name_plural = _('アカウント')
-#    def get_first_name(self):
-#        return self.__str__()
-
-#    first_name = get_first_name
-
-#    def get_last_name(self):
-#        return self.__str__()
-
-#    last_name = get_last_name
-
-#    date_joined = str(first_name) + str(last_name)
-
+        verbose_name = verbose_name_plural = _("アカウント")
 
 
 class Category(models.Model):
-    name = models.CharField(
-    max_length=255,
-    blank=False,
-    null=False,
-    unique=True)
+    name = models.CharField(max_length=255, blank=False, null=False, unique=True)
 
     def __str__(self):
         return self.name
 
     class Meta:
-        verbose_name = verbose_name_plural = _('カテゴリー')
+        verbose_name = verbose_name_plural = _("カテゴリー")
 
 
 class Tag(models.Model):
-    name = models.CharField(
-        max_length=255,
-        blank=False,
-        null=False,
-        unique=True)
+    name = models.CharField(max_length=255, blank=False, null=False, unique=True)
 
     def __str__(self):
         return self.name
 
     class Meta:
-        verbose_name = verbose_name_plural = _('タグ')
+        verbose_name = verbose_name_plural = _("タグ")
+
 
 from django.urls import reverse_lazy
+
 
 class Post(models.Model):
     created = models.DateTimeField(
@@ -60,7 +45,7 @@ class Post(models.Model):
         blank=False,
         null=False,
         verbose_name="作成日",
-        )
+    )
 
     updated = models.DateTimeField(
         auto_now=True,
@@ -68,40 +53,37 @@ class Post(models.Model):
         blank=False,
         null=False,
         verbose_name="最終更新日",
-        )
+    )
 
     title = models.CharField(
         max_length=255,
         blank=False,
         null=False,
         verbose_name="タイトル",
-        )
-    body = models.CharField(
-        max_length=255,
+    )
+    body = models.TextField(
         blank=True,
-        verbose_name="備考",
-        )
+        verbose_name="本文",
+    )
 
     image = models.ImageField(
-        upload_to='images',
+        upload_to="images",
         blank=True,
         null=True,
         verbose_name="画像",
-        )
-
+    )
 
     category = models.ForeignKey(
         Category,
         on_delete=models.CASCADE,
         verbose_name="カテゴリ",
-        )
+    )
 
     tags = models.ManyToManyField(
         Tag,
         blank=True,
         verbose_name="タグ",
-        )
-
+    )
 
     def __str__(self):
         return self.title
@@ -110,4 +92,4 @@ class Post(models.Model):
         return reverse_lazy("detail", args=[self.id])
 
     class Meta:
-        verbose_name = verbose_name_plural = _('投稿')
+        verbose_name = verbose_name_plural = _("投稿")

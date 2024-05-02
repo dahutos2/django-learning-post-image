@@ -15,6 +15,7 @@ message_template = """
 
 """
 
+
 def get_activate_url(user):
     uid = urlsafe_base64_encode(force_bytes(user.pk))
     token = default_token_generator.make_token(user)
@@ -35,11 +36,11 @@ class SignUpForm(UserCreationForm):
 
 
 #    def save(self, commit=True):
-        # commit=Falseだと、DBに保存されない
+# commit=Falseだと、DBに保存されない
 #        user = super().save(commit=False)
 #        user.email = self.cleaned_data["email"]
 
-        # 確認するまでログイン不可にする
+# 確認するまでログイン不可にする
 #        user.is_active = False
 
 #        if commit:
@@ -49,16 +50,16 @@ class SignUpForm(UserCreationForm):
 #            user.email_user(subject, message)
 #        return user
 
-#def activate_user(uidb64, token):
-    #try:
-        #uid = urlsafe_base64_decode(uidb64).decode()
-        #user = User.objects.get(pk=uid)
-    #except Exception:
-        #return False
+# def activate_user(uidb64, token):
+# try:
+# uid = urlsafe_base64_decode(uidb64).decode()
+# user = User.objects.get(pk=uid)
+# except Exception:
+# return False
 
-    #if default_token_generator.check_token(user, token):
-        #user.is_active = True
-        #user.save()
-        #return True
+# if default_token_generator.check_token(user, token):
+# user.is_active = True
+# user.save()
+# return True
 
-    #return False
+# return False
