@@ -31,24 +31,16 @@ class SignUpForm(UserCreationForm):
         # commit=Falseだと、DBに保存されない
         user = super().save(commit=False)
         user.email = self.cleaned_data["email"]
-        user.save()
+
+        # 確認するまでログイン不可にする
+        user.is_active = False
+
+        if commit:
+            user.save()
+            activate_url = get_activate_url(user)
+            message = message_template + activate_url
+            user.email_user(subject, message)
         return user
-
-
-#    def save(self, commit=True):
-# commit=Falseだと、DBに保存されない
-#        user = super().save(commit=False)
-#        user.email = self.cleaned_data["email"]
-
-# 確認するまでログイン不可にする
-#        user.is_active = False
-
-#        if commit:
-#            user.save()
-#            activate_url = get_activate_url(user)
-#            message = message_template + activate_url
-#            user.email_user(subject, message)
-#        return user
 
 
 def activate_user(uidb64, token):

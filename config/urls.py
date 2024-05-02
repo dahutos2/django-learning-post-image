@@ -26,8 +26,7 @@ urlpatterns = [
     path("blog/", include("blog.urls")),
     path("", include("django.contrib.auth.urls")),
     path("sign-up/", views.SignUpView.as_view(), name="signup"),
-    # path('activate/<uidb64>/<token>/', views.ActivateView.as_view(), name='activate'),
-    # path("sign-up/", settings.IMAGE_URL, document_root=settings.IMAGE_ROOT),
+    path("activate/<uidb64>/<token>/", views.ActivateView.as_view(), name="activate"),
 ]
 urlpatterns += staticfiles_urlpatterns()
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
